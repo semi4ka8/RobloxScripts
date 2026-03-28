@@ -1,30 +1,49 @@
-local OrionLib = loadstring(game:HttpGet(('https://raw.githubusercontent.com/shlexware/Orion/main/source')))()
-local Window = OrionLib:MakeWindow({Name = "Delta Hub", HidePremium = false, SaveConfig = false, IntroText = "Loading..."})
+-- Создаем простое меню без внешних библиотек
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local TextLabel = Instance.new("TextLabel")
+local SpeedButton = Instance.new("TextButton")
+local JumpButton = Instance.new("TextButton")
 
-local Tab = Window:MakeTab({
-	Name = "Main",
-	Icon = "rbxassetid://4483345998",
-	PremiumOnly = false
-})
+ScreenGui.Parent = game.CoreGui
+ScreenGui.Name = "DeltaSimpleHub"
 
-Tab:AddSlider({
-	Name = "Speed",
-	Min = 16,
-	Max = 300,
-	Default = 16,
-	Color = Color3.fromRGB(255,255,255),
-	Increment = 1,
-	ValueName = "WalkSpeed",
-	Callback = function(Value)
-		game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = Value
-	end    
-})
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+Frame.Position = UDim2.new(0.5, -100, 0.5, -75)
+Frame.Size = UDim2.new(0, 200, 0, 150)
+Frame.Active = true
+Frame.Draggable = true -- Можно двигать по экрану
 
-Tab:AddButton({
-	Name = "Reset Speed",
-	Callback = function()
-		game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
-	end
-})
+TextLabel.Parent = Frame
+TextLabel.Size = UDim2.new(1, 0, 0, 40)
+TextLabel.Text = "DELTA SIMPLE HUB"
+TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+TextLabel.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
 
-OrionLib:Init()
+-- Кнопка скорости
+SpeedButton.Parent = Frame
+SpeedButton.Position = UDim2.new(0.1, 0, 0.35, 0)
+SpeedButton.Size = UDim2.new(0.8, 0, 0, 35)
+SpeedButton.Text = "Speed: 100"
+SpeedButton.BackgroundColor3 = Color3.fromRGB(0, 150, 0)
+SpeedButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Кнопка прыжка
+JumpButton.Parent = Frame
+JumpButton.Position = UDim2.new(0.1, 0, 0.65, 0)
+JumpButton.Size = UDim2.new(0.8, 0, 0, 35)
+JumpButton.Text = "Jump: 150"
+JumpButton.BackgroundColor3 = Color3.fromRGB(0, 100, 200)
+JumpButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+-- Функции
+SpeedButton.MouseButton1Click:Connect(function()
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100
+    print("Speed set to 100")
+end)
+
+JumpButton.MouseButton1Click:Connect(function()
+    game.Players.LocalPlayer.Character.Humanoid.JumpPower = 150
+    print("Jump set to 150")
+end)
